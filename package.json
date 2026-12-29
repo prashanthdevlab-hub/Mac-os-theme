@@ -2,6 +2,7 @@
   "name": "mac-os-theme",
   "private": true,
   "scripts": {
+    "build": "npm run lint && mkdir -p dist && cp index.html style.css app.js dist/",
     "lint:html": "htmlhint index.html --config .htmlhintrc",
     "lint:css": "stylelint \"style.css\"",
     "lint:js": "eslint app.js",
