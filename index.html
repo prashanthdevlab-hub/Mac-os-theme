@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#8c9ed2">
+  <meta name="theme-color" content="#1e3a5f">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>macOS Desktop</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="desktop" id="desktop">
-    <header class="menu-bar">
-      <button class="menu-button apple-menu" id="appleMenuButton" aria-label="Apple menu" aria-haspopup="true" aria-expanded="false" aria-controls="appleMenu"></button>
+    <div class="brightness-overlay" id="brightnessOverlay" aria-hidden="true"></div>
+
+    <header class="menu-bar" id="menuBar">
+      <button class="menu-button apple-menu" id="appleMenuButton" aria-label="Apple menu" aria-haspopup="true" aria-expanded="false" aria-controls="appleMenu">
+        <svg class="svg-icon apple-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.36 1.43c0 1.14-.42 2.2-1.15 3-.81.89-2.06 1.58-3.17 1.49-.14-1.1.4-2.25 1.12-3.02.8-.87 2.13-1.51 3.2-1.47zm4.32 15.65c-.38.88-.83 1.7-1.36 2.47-.72 1.02-1.31 1.73-1.76 2.12-.7.65-1.46.98-2.26 1-.58 0-1.28-.17-2.09-.5-.82-.34-1.57-.5-2.26-.5-.72 0-1.49.16-2.32.5-.83.33-1.5.51-2 .53-.77.03-1.54-.31-2.31-1.03-.49-.43-1.1-1.16-1.84-2.19-.79-1.1-1.44-2.38-1.95-3.83-.54-1.57-.81-3.09-.81-4.56 0-1.69.42-3.14 1.27-4.37.84-1.21 1.96-1.83 3.36-1.85.66 0 1.52.2 2.59.6 1.06.4 1.75.6 2.05.6.22 0 .97-.24 2.26-.71 1.22-.44 2.25-.62 3.1-.55 2.29.18 4.01 1.09 5.16 2.71-2.05 1.24-3.06 2.98-3.04 5.21.02 1.74.65 3.18 1.89 4.33.56.53 1.19.95 1.88 1.24-.15.44-.31.86-.48 1.27z"/></svg>
+      </button>
       <button class="menu-button app-name" id="appName">Finder</button>
       <div class="menu-left">
         <button class="menu-button" id="fileMenuButton" aria-haspopup="true" aria-expanded="false" aria-controls="fileMenu">File</button>
@@ -23,10 +28,21 @@
         <button class="menu-button" id="helpMenuButton" aria-haspopup="true" aria-expanded="false" aria-controls="helpMenu">Help</button>
       </div>
       <div class="menu-status">
-        <button class="status-button" id="spotlightButton" aria-label="Search" aria-controls="spotlight" aria-expanded="false">⌕</button>
-        <button class="status-button" id="themeButton" aria-label="Toggle appearance">◐</button>
-        <button class="status-button control-button" id="controlButton" aria-label="Control Center" aria-haspopup="true" aria-expanded="false" aria-controls="controlCenter"><span class="switch-icon"></span></button>
-        <time id="clock">Mon Nov 25  9:41 AM</time>
+        <button class="status-button" id="missionControlButton" aria-label="Mission Control" title="Mission Control (F3)">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="8" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="13" width="12" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button class="status-button" id="spotlightButton" aria-label="Search" title="Spotlight Search (Cmd+K)" aria-controls="spotlight" aria-expanded="false">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="status-button" id="themeButton" aria-label="Toggle appearance" title="Toggle Appearance (Cmd+D)">
+          <svg class="svg-icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+        <button class="status-button control-button" id="controlButton" aria-label="Control Center" title="Control Center" aria-haspopup="true" aria-expanded="false" aria-controls="controlCenter">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.5" cy="8" r="2" fill="currentColor"/><rect x="3" y="13" width="18" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="16" r="2" fill="currentColor"/></svg>
+        </button>
+        <button class="status-button clock-button" id="clockButton" aria-label="Notification Center" aria-haspopup="true" aria-expanded="false" aria-controls="notificationCenter">
+          <time id="clock">Mon Nov 25  9:41 AM</time>
+        </button>
       </div>
     </header>
 
@@ -34,43 +50,46 @@
       <button data-action="about">About This Mac</button>
       <hr>
       <button data-action="systemSettings">System Settings…</button>
-      <button data-action="appStore">App Store…</button>
+      <button data-action="softwareUpdate">Software Update…</button>
       <hr>
-      <button data-action="lock">Lock Screen</button>
+      <button data-action="missionControl">Mission Control <span class="menu-shortcut">F3</span></button>
+      <button data-action="lock">Lock Screen <span class="menu-shortcut">⌃⌘L</span></button>
     </div>
 
     <!-- File menu -->
     <div class="menu-dropdown bar-dropdown" id="fileMenu" aria-hidden="true">
       <button data-action="newFolder">New Folder</button>
+      <button data-action="newFile">New Text File</button>
       <button data-action="newWindow">New Finder Window</button>
       <hr>
       <button data-action="openApp" data-app="finder">Open Finder</button>
       <button data-action="openApp" data-app="notes">Open Notes</button>
       <button data-action="openApp" data-app="terminal">Open Terminal</button>
+      <button data-action="openApp" data-app="settings">Open System Settings</button>
       <hr>
       <button data-action="closeWindow">Close Window <span class="menu-shortcut">⌘W</span></button>
     </div>
 
     <!-- Edit menu -->
     <div class="menu-dropdown bar-dropdown" id="editMenu" aria-hidden="true">
-      <button data-action="toastEdit" data-msg="Undo">Undo <span class="menu-shortcut">⌘Z</span></button>
-      <button data-action="toastEdit" data-msg="Redo">Redo <span class="menu-shortcut">⇧⌘Z</span></button>
+      <button data-action="editCmd" data-cmd="undo">Undo <span class="menu-shortcut">⌘Z</span></button>
+      <button data-action="editCmd" data-cmd="redo">Redo <span class="menu-shortcut">⇧⌘Z</span></button>
       <hr>
-      <button data-action="toastEdit" data-msg="Cut">Cut <span class="menu-shortcut">⌘X</span></button>
-      <button data-action="toastEdit" data-msg="Copy">Copy <span class="menu-shortcut">⌘C</span></button>
-      <button data-action="toastEdit" data-msg="Paste">Paste <span class="menu-shortcut">⌘V</span></button>
+      <button data-action="editCmd" data-cmd="cut">Cut <span class="menu-shortcut">⌘X</span></button>
+      <button data-action="editCmd" data-cmd="copy">Copy <span class="menu-shortcut">⌘C</span></button>
+      <button data-action="editCmd" data-cmd="paste">Paste <span class="menu-shortcut">⌘V</span></button>
       <hr>
-      <button data-action="toastEdit" data-msg="Select All">Select All <span class="menu-shortcut">⌘A</span></button>
+      <button data-action="selectAllDesktop">Select All <span class="menu-shortcut">⌘A</span></button>
     </div>
 
     <!-- View menu -->
     <div class="menu-dropdown bar-dropdown" id="viewMenu" aria-hidden="true">
-      <button data-action="toastEdit" data-msg="As Icons">as Icons</button>
-      <button data-action="toastEdit" data-msg="As List">as List</button>
-      <button data-action="toastEdit" data-msg="As Columns">as Columns</button>
+      <button data-action="finderView" data-mode="icons">as Icons</button>
+      <button data-action="finderView" data-mode="list">as List</button>
       <hr>
       <button data-action="toggleTheme">Toggle Dark Mode <span class="menu-shortcut">⌘D</span></button>
       <button data-action="cycleWallpaper">Change Wallpaper</button>
+      <button data-action="missionControl">Mission Control <span class="menu-shortcut">F3</span></button>
       <hr>
       <button data-action="spotlight">Spotlight Search <span class="menu-shortcut">⌘K</span></button>
     </div>
@@ -81,10 +100,13 @@
       <button data-action="openApp" data-app="notes">Notes</button>
       <button data-action="openApp" data-app="terminal">Terminal</button>
       <button data-action="openApp" data-app="calculator">Calculator</button>
+      <button data-action="openApp" data-app="settings">System Settings</button>
       <hr>
-      <button data-action="toastEdit" data-msg="Home">Home</button>
-      <button data-action="toastEdit" data-msg="Desktop">Desktop</button>
-      <button data-action="toastEdit" data-msg="Downloads">Downloads</button>
+      <button data-action="openFolder" data-path="/Users/prashanth/Desktop">Desktop</button>
+      <button data-action="openFolder" data-path="/Users/prashanth/Documents">Documents</button>
+      <button data-action="openFolder" data-path="/Users/prashanth/Downloads">Downloads</button>
+      <button data-action="openFolder" data-path="/Users/prashanth/Projects">Projects</button>
+      <button data-action="openFolder" data-path="/Users/prashanth/.Trash">Trash</button>
     </div>
 
     <!-- Window menu -->
@@ -92,78 +114,134 @@
       <button data-action="minimizeWindow">Minimize <span class="menu-shortcut">⌘M</span></button>
       <button data-action="closeWindow">Close <span class="menu-shortcut">⌘W</span></button>
       <button data-action="zoomWindow">Zoom</button>
+      <button data-action="snapLeft">Tile Window to Left</button>
+      <button data-action="snapRight">Tile Window to Right</button>
+      <button data-action="missionControl">Mission Control <span class="menu-shortcut">F3</span></button>
       <hr>
-      <button data-action="openApp" data-app="finder">Finder</button>
-      <button data-action="openApp" data-app="notes">Notes</button>
-      <button data-action="openApp" data-app="terminal">Terminal</button>
-      <button data-action="openApp" data-app="calculator">Calculator</button>
+      <div id="windowMenuList"></div>
     </div>
 
     <!-- Help menu -->
     <div class="menu-dropdown bar-dropdown" id="helpMenu" aria-hidden="true">
-      <button data-action="toastEdit" data-msg="macOS Help opened">macOS Help <span class="menu-shortcut">⌘?</span></button>
+      <button data-action="spotlight">Search Commands <span class="menu-shortcut">⌘K</span></button>
+      <button data-action="openApp" data-app="terminal">Terminal Cheat Sheet</button>
       <hr>
+      <button data-action="softwareUpdate">Software Update…</button>
       <button data-action="openApp" data-app="about">About This Mac</button>
     </div>
 
     <div class="control-center" id="controlCenter" aria-hidden="true">
       <div class="control-grid">
-        <div class="control-card appearance-card">
-          <span class="control-icon">◐</span>
-          <button id="appearanceToggle">Appearance</button>
-          <span id="appearanceLabel">Light</span>
+        <div class="control-connectivity">
+          <button class="conn-row active" id="wifiToggle" aria-pressed="true">
+            <span class="conn-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 9a15 15 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="conn-meta"><strong>Wi-Fi</strong><small id="wifiLabel">Home Network</small></span>
+          </button>
+          <button class="conn-row active" id="btToggle" aria-pressed="true">
+            <span class="conn-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="conn-meta"><strong>Bluetooth</strong><small id="btLabel">On</small></span>
+          </button>
+          <button class="conn-row" id="dndToggle" aria-pressed="false">
+            <span class="conn-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg>
+            </span>
+            <span class="conn-meta"><strong>Focus</strong><small id="dndLabel">Off</small></span>
+          </button>
         </div>
-        <div class="control-card">
-          <span class="control-icon">▧</span>
-          <button id="wallpaperToggle">Wallpaper</button>
+        <div class="control-side">
+          <button class="control-tile" id="appearanceToggle">
+            <span class="control-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </span>
+            <span class="tile-meta"><strong>Appearance</strong><small id="appearanceLabel">Light</small></span>
+          </button>
+          <button class="control-tile" id="wallpaperToggle">
+            <span class="control-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-meta"><strong>Wallpaper</strong><small id="wallpaperNameLabel">Sonoma</small></span>
+          </button>
         </div>
       </div>
+      <div class="control-slider-card">
+        <div class="slider-header"><span>Display Brightness</span><span id="brightnessValue">100%</span></div>
+        <input type="range" id="brightnessSlider" min="45" max="100" value="100" aria-label="Display brightness">
+      </div>
+      <div class="control-wallpapers" id="controlWallpapers" aria-label="Quick wallpaper picker"></div>
     </div>
 
-    <main class="desktop-icons" id="desktopIcons" aria-label="Desktop icons" tabindex="-1">
-      <button class="desktop-icon" data-app="finder">
-        <span class="icon finder-icon"><span class="finder-face"></span></span>
-        <span>Macintosh HD</span>
-      </button>
-      <button class="desktop-icon" data-app="notes">
-        <span class="icon notes-icon"><span>✎</span></span>
-        <span>Quick Note</span>
-      </button>
-      <button class="desktop-icon" data-app="terminal">
-        <span class="icon terminal-icon"><span>&gt;_</span></span>
-        <span>Terminal</span>
-      </button>
-    </main>
+    <aside class="notification-center" id="notificationCenter" aria-label="Notification Center" aria-hidden="true" inert>
+      <div class="nc-header">
+        <div>
+          <div class="nc-weekday" id="ncWeekday">Tuesday</div>
+          <div class="nc-date" id="ncDate">December 29</div>
+        </div>
+        <button class="nc-clear-btn" id="clearNotificationsBtn">Clear</button>
+      </div>
+      <div class="nc-calendar" id="ncCalendar"></div>
+      <div class="nc-stats" id="ncStats"></div>
+      <div class="nc-list-header">Notifications</div>
+      <div class="nc-list" id="ncList"></div>
+    </aside>
+
+    <div class="desktop-surface" id="desktopSurface">
+      <div class="selection-box" id="selectionBox" aria-hidden="true"></div>
+      <main class="desktop-icons" id="desktopIcons" aria-label="Desktop icons" tabindex="-1"></main>
+    </div>
+
+    <div class="snap-preview" id="snapPreview" aria-hidden="true"></div>
 
     <section class="windows" id="windows" aria-label="Open app windows"></section>
 
-    <nav class="dock" id="dock" aria-label="Applications">
-      <button class="dock-item" data-app="finder" aria-label="Finder"><span class="dock-icon finder-icon"><span class="finder-face"></span></span><span class="dock-dot"></span></button>
-      <button class="dock-item" data-app="notes" aria-label="Notes"><span class="dock-icon notes-icon"><span>✎</span></span><span class="dock-dot"></span></button>
-      <button class="dock-item" data-app="terminal" aria-label="Terminal"><span class="dock-icon terminal-icon"><span>&gt;_</span></span><span class="dock-dot"></span></button>
-      <button class="dock-item" data-app="calculator" aria-label="Calculator"><span class="dock-icon calculator-icon"><span>＋<br>− × ÷</span></span><span class="dock-dot"></span></button>
-      <button class="dock-item" data-app="about" aria-label="About This Mac"><span class="dock-icon about-icon"><span></span></span><span class="dock-dot"></span></button>
-    </nav>
+    <div class="mission-control" id="missionControl" role="dialog" aria-label="Mission Control" aria-hidden="true" inert>
+      <div class="mc-header">
+        <span>Mission Control</span>
+        <button class="mc-close" id="mcCloseBtn">Done</button>
+      </div>
+      <div class="mc-grid" id="mcGrid"></div>
+    </div>
+
+    <nav class="dock" id="dock" aria-label="Applications"></nav>
 
     <div class="context-menu" id="contextMenu" aria-hidden="true">
       <button data-context="desktopInfo">Get Info</button>
       <hr>
       <button data-context="newFolder">New Folder</button>
+      <button data-context="newFile">New Text File</button>
       <button data-context="spotlight">Spotlight Search</button>
       <hr>
       <button data-context="wallpaper">Change Wallpaper</button>
       <button data-context="darkMode">Toggle Dark Mode</button>
+      <button data-context="settings">System Settings…</button>
     </div>
 
     <div class="spotlight" id="spotlight" role="search" aria-label="Spotlight Search" aria-hidden="true" inert>
       <div class="spotlight-search">
-        <span>⌕</span>
-        <input id="spotlightInput" type="text" placeholder="Spotlight Search" aria-label="Search applications and actions" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="spotlightResults" autocomplete="off">
+        <span class="spotlight-lens" aria-hidden="true">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input id="spotlightInput" type="text" placeholder="Spotlight Search — apps, files, notes, or math" aria-label="Search applications, files, notes, and calculations" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="spotlightResults" autocomplete="off">
       </div>
       <div class="spotlight-results" id="spotlightResults" role="listbox" aria-label="Search results"></div>
     </div>
 
-    <div class="toast" id="toast" role="status"></div>
+    <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-label="Lock Screen" aria-hidden="true" inert>
+      <div class="lock-content">
+        <div class="lock-date" id="lockDate">Tuesday, December 29</div>
+        <div class="lock-clock" id="lockClock">9:41</div>
+        <div class="lock-user">
+          <div class="lock-avatar">P</div>
+          <div class="lock-name">Prashanth</div>
+          <button class="lock-unlock-btn" id="unlockButton">Click or press Enter to unlock</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <script src="app.js"></script>
 </body>

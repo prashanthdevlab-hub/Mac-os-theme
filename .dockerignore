@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+dist
+*.md
+package*.json
+.eslintrc.json
+.htmlhintrc
+.stylelintrc.json
+lighthouserc.json
+lychee.toml
+amplify.yml
+Dockerfile
+.dockerignore
