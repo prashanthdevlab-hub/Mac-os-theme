@@ -37,6 +37,10 @@ This is a browser UI simulation and does not provide access to a real filesystem
 - Notes are rendered as text and are not executed as HTML. Browser storage is unencrypted and should not be used for sensitive information.
 - This static demo has no server-side authentication or backend. Add equivalent HTTP security headers in your hosting provider for protections that cannot be set by a page meta tag.
 
+## Deploy to Amazon Amplify
+
+In the AWS Amplify Console, choose **Create new app → GitHub**, authorize GitHub, and select this repository and the `main` branch. Amplify uses `amplify.yml` to install dependencies, run the existing linters, and publish the static files. After the first deployment, pushes to `main` are deployed automatically.
+
 ## Deploy to GitHub Pages
 
 Changes pushed to `main` are published only after the CI workflow passes. To deploy manually, run the **CI** workflow from the Actions tab on `main`; deployment follows after its checks succeed. In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The site is published at `https://prashanthdevlab-hub.github.io/Mac-os-theme/`.
